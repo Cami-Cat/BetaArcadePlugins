@@ -358,11 +358,11 @@ bool FPartEditorViewportClient::InputWidgetDelta(FViewport* InViewport, EAxisLis
 
     const FModifierKeysState ModifierKeys = FSlateApplication::Get().GetModifierKeys();
     if (ModifierKeys.IsLeftControlDown()) {
-        GridSnap *= 5.0f;
-    } else if (ModifierKeys.IsLeftAltDown()) {
         GridSnap *= 10.0f;
-    } else if (ModifierKeys.IsLeftShiftDown()) {
-        GridSnap *= 0.5f;
+    } if (ModifierKeys.IsLeftAltDown()) {
+        GridSnap *= 5.0f;
+    } if (ModifierKeys.IsLeftShiftDown()) {
+        GridSnap *= 0.25f;
     }
 
     switch(m_SelectedType) {
